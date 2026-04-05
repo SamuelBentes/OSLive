@@ -1,0 +1,28 @@
+<div class="container-fluid">
+      <div class="row">
+              <div class="col-3">
+                      <app-menu-lateral-paginacao
+                              (enviarDados)="setDadosProcesso($event)"
+                              (enviarTipoAlgoritmo)="setTipoAlgoritmo($event)"
+                              (enviarTipoExercicio)="setTipoExercicio($event)"
+                              (enviarRespostaMemoriaLogica)="setRespostaMemoriaLogica($event)"
+                              (enviarRecursoTecnico)="setRecursoTecnico($event)"
+                              [back]="getBack" >
+                        </app-menu-lateral-paginacao>
+              </div>
+
+              <div class="col-9">
+                        <app-area-exercicio-paginacao  *ngIf="getTipoExercicio!=3"
+                                [listaProcessos]="getDadosProcesso" 
+                                [exercicioSelecionado]="getTipoExercicio" 
+                                [respostaMemoriaLogica]="getRespostaMemoriaLogica" 
+                                [gambiarra]="getRecursoTecnico"
+                                (enviarDadosMemoria)="setDadosMemoriaFisica($event)"
+                                (enviarBack)="setBack($event)"></app-area-exercicio-paginacao>
+
+                     
+
+                        <app-infortivo-paginacao *ngIf="getTipoExercicio==3 && qtdPaginas < 8"></app-infortivo-paginacao>
+              </div>
+      </div>
+</div>
